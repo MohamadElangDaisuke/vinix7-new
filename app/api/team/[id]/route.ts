@@ -1,3 +1,5 @@
+import { NextRequest } from "next/server";
+
 const team = [
   {
     id: "1",
@@ -12,10 +14,12 @@ const team = [
 ];
 
 export async function GET(
-  req: Request,
-  { params }: { params: { id: string } }
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
-  const member = team.find((t) => t.id === params.id);
+  const { id } = await context.params;
+
+  const member = team.find((t) => t.id === id);
 
   if (!member) {
     return Response.json(

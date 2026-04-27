@@ -25,10 +25,12 @@ const team = [
   },
 ];
 
-export default async function DetailTeam({
+type Params = Promise<{ id: string }>;
+
+export default async function Page({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Params;
 }) {
   const { id } = await params;
 
@@ -45,18 +47,14 @@ export default async function DetailTeam({
   return (
     <div className="min-h-screen bg-green-50 p-6">
 
-      {/* CONTAINER */}
       <div className="max-w-4xl mx-auto space-y-6">
 
-        {/* HEADER PROFILE */}
         <div className="bg-gradient-to-r from-[#1B5E20] to-[#2E7D32] text-white p-6 rounded-2xl shadow-lg flex items-center gap-5">
 
-          {/* Avatar */}
           <div className="w-20 h-20 rounded-full bg-white text-green-700 flex items-center justify-center text-2xl font-bold">
             {member.name.charAt(0)}
           </div>
 
-          {/* Info */}
           <div>
             <h1 className="text-2xl font-bold">
               {member.name}
@@ -67,10 +65,8 @@ export default async function DetailTeam({
           </div>
         </div>
 
-        {/* CONTENT GRID */}
         <div className="grid md:grid-cols-2 gap-4">
 
-          {/* ABOUT */}
           <div className="bg-white p-5 rounded-xl shadow">
             <h2 className="text-green-700 font-semibold mb-2">
               Tentang
@@ -80,7 +76,6 @@ export default async function DetailTeam({
             </p>
           </div>
 
-          {/* INFO */}
           <div className="bg-white p-5 rounded-xl shadow space-y-3">
             <h2 className="text-green-700 font-semibold mb-2">
               Informasi
@@ -97,7 +92,6 @@ export default async function DetailTeam({
 
         </div>
 
-        {/* FOOTER */}
         <div className="bg-white p-4 rounded-xl shadow text-center text-sm text-gray-500">
           Bagian dari tim pengembang EduSantri Tech 🚀
         </div>
